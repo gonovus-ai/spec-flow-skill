@@ -1,6 +1,6 @@
 {
-  "skillVersion": "0.12.2",
+  "skillVersion": "0.13.0",
   "skillsInstallerVersion": "1.5.23",
-  "cliBootstrapVersion": "2.1.0",
-  "compatibleCliRange": "^2.1.0"
+  "cliBootstrapVersion": "2.4.0",
+  "compatibleCliRange": "^2.4.0"
 }

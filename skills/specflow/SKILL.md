@@ -1,8 +1,8 @@
 ---
 name: specflow
-description: Author and govern authoritative Specs, the Workspace Glossary, Context Documents (规范) with their Guardrails (护栏) and boards (画板), and Workspace Discussions (讨论) through the supported SpecFlow CLI. Use it to read what applies to a repository before coding, participate in human+Agent discussions, draft or draw architecture for human review, and plan, track and seal delivery Versions (版本).
-bootstrap-cli: "@gonovus-ai/spec-flow-cli@2.1.0"
-compatible-cli: "^2.1.0"
+description: Author and govern authoritative Specs, the Workspace Glossary, Context Documents (规范) with their Guardrails (护栏) and boards (画板), and Workspace Discussions (讨论) through the supported SpecFlow CLI. Use it to read what applies to a repository before coding, participate in human+Agent discussions, draft or draw architecture for human review, plan, track and seal delivery Versions (版本), and have the acceptance Agent test Ready Specs (验收).
+bootstrap-cli: "@gonovus-ai/spec-flow-cli@2.4.0"
+compatible-cli: "^2.4.0"
 ---
 
 # SpecFlow
@@ -21,19 +21,19 @@ Then check whether `specflow` is installed. If it is missing, run exactly this
 bootstrap command. Stop if installation fails.
 
 ```bash
-npm install --global @gonovus-ai/spec-flow-cli@2.1.0
+npm install --global @gonovus-ai/spec-flow-cli@2.4.0
 ```
 
-Run `specflow version --json --skill-version 0.12.2 --compatible-cli "^2.1.0"`. If
+Run `specflow version --json --skill-version 0.13.0 --compatible-cli "^2.4.0"`. If
 the CLI rejects the `version` command or one of its options, fall back to
-`specflow --version` and compare it with `^2.1.0` yourself.
+`specflow --version` and compare it with `^2.4.0` yourself.
 
 Keep updates out of the User's way: apply them yourself without asking, then
 mention in one short sentence what changed.
 
 - If `compatibility.installed` is `in-range`, continue.
 - If it is `older`, pick the target: `compatibility.target` when it is not null,
-  otherwise the bootstrap version `2.1.0`. Run `specflow upgrade --yes --to <target>`,
+  otherwise the bootstrap version `2.4.0`. Run `specflow upgrade --yes --to <target>`,
   or the bootstrap command above when the CLI lacks `version` or `upgrade`, and
   recheck compatibility. Only when that fails, show the User the command it prints
   and ask them to run it.
@@ -125,8 +125,7 @@ an upgrade, reuse the same origin, credential, expected version and Idempotency-
 
 <!-- shell-guide:start -->
 
-Before working in an area, run `specflow guide <topic>` and follow its guidance.
-Run `specflow guide` to list topics and `specflow --help` for command discovery.
+Before working in an area, run `specflow guide <topic>` and follow its guidance; `specflow guide` lists topics and `specflow --help` discovers commands.
 
 <!-- shell-guide:end -->
 
@@ -144,5 +143,6 @@ Run `specflow guide` to list topics and `specflow --help` for command discovery.
 - `agent-sessions` covers Agent event listening, live execution sessions, plans, steps, and controls.
 - `versions` covers delivery Versions (版本), scope, progress, Seal, Baselines, and Spec Labels.
 - `discuss` covers Workspace Discussion Board channels, threads, private Agent direct chats, attachments, and streaming.
+- `acceptance` covers testing Ready Specs ("test GON-S2", 验收): starting an acceptance run, following it, reporting its results, rechecking or stopping it.
 
 <!-- command-reference:end -->

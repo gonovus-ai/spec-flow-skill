@@ -1,8 +1,8 @@
 ---
 name: specflow
 description: Author and govern authoritative Specs, the Workspace Glossary, Context Documents (规范) with their Guardrails (护栏) and boards (画板), and Workspace Discussions (讨论) through the supported SpecFlow CLI. Use it to read what applies to a repository before coding, participate in human+Agent discussions, draft or draw architecture for human review, plan, track and seal delivery Versions (版本), and have the acceptance Agent test Ready Specs (验收).
-bootstrap-cli: "@gonovus-ai/spec-flow-cli@2.6.0"
-compatible-cli: "^2.6.0"
+bootstrap-cli: "@gonovus-ai/spec-flow-cli@2.16.0"
+compatible-cli: "^2.16.0"
 ---
 
 # SpecFlow
@@ -21,19 +21,19 @@ Then check whether `specflow` is installed. If it is missing, run exactly this
 bootstrap command. Stop if installation fails.
 
 ```bash
-npm install --global @gonovus-ai/spec-flow-cli@2.6.0
+npm install --global @gonovus-ai/spec-flow-cli@2.16.0
 ```
 
-Run `specflow version --json --skill-version 0.14.0 --compatible-cli "^2.6.0"`. If
+Run `specflow version --json --skill-version 0.15.0 --compatible-cli "^2.16.0"`. If
 the CLI rejects the `version` command or one of its options, fall back to
-`specflow --version` and compare it with `^2.6.0` yourself.
+`specflow --version` and compare it with `^2.16.0` yourself.
 
 Keep updates out of the User's way: apply them yourself without asking, then
 mention in one short sentence what changed.
 
 - If `compatibility.installed` is `in-range`, continue.
 - If it is `older`, pick the target: `compatibility.target` when it is not null,
-  otherwise the bootstrap version `2.6.0`. Run `specflow upgrade --yes --to <target>`,
+  otherwise the bootstrap version `2.16.0`. Run `specflow upgrade --yes --to <target>`,
   or the bootstrap command above when the CLI lacks `version` or `upgrade`, and
   recheck compatibility. Only when that fails, show the User the command it prints
   and ask them to run it.
@@ -50,10 +50,9 @@ mention in one short sentence what changed.
   new session. Otherwise stop and tell the User this Skill is older than the
   installed CLI.
 
-Never downgrade. Never install `latest`, a raw HTTP download, or a private copy of
-the CLI. Run only the exact commands above or from the version JSON. Installing
-the Skill or CLI never starts authentication. If repeating an interrupted write after
-an upgrade, reuse the same origin, credential, expected version and Idempotency-Key.
+Never downgrade. Never install `latest`, a raw HTTP download, or a private copy of the CLI.
+Run only the exact commands above or from the version JSON. Installing the Skill or CLI never starts
+authentication. After an upgrade, repeat an interrupted write with the same origin, credential, expected version and Idempotency-Key.
 
 <!-- preflight:end -->
 
@@ -142,7 +141,8 @@ Before working in an area, run `specflow guide <topic>` and follow its guidance;
 - `boards` covers reading, picturing, drawing, and editing boards.
 - `agent-sessions` covers Agent event listening, live execution sessions, plans, steps, controls, your default Agent, and the Project Agent guide.
 - `versions` covers delivery Versions (版本), scope, progress, Seal, Baselines, and Spec Labels.
+- `requirements` covers a Requirement's 关联影响: the published Scenarios it adjusts (微调重测) or retests unchanged (原样重测), and confirming them into its Version.
 - `discuss` covers Workspace Discussion Board channels, threads, private Agent direct chats, attachments, and streaming.
-- `acceptance` covers testing Ready Specs ("test GON-S2", 验收): starting an acceptance run, following it, reporting its results, rechecking or stopping it.
+- `acceptance` covers testing Ready Specs ("test GON-S2", 验收), a Requirement or a Version: starting an acceptance run, following it, reading the Spec content it checks, reporting its results, rechecking or stopping it.
 
 <!-- command-reference:end -->

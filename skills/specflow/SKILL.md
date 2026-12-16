@@ -24,7 +24,7 @@ bootstrap command. Stop if installation fails.
 npm install --global @gonovus-ai/spec-flow-cli@2.16.0
 ```
 
-Run `specflow version --json --skill-version 0.15.0 --compatible-cli "^2.16.0"`. If
+Run `specflow version --json --skill-version 0.16.0 --compatible-cli "^2.16.0"`. If
 the CLI rejects the `version` command or one of its options, fall back to
 `specflow --version` and compare it with `^2.16.0` yourself.
 
@@ -75,7 +75,7 @@ authentication. After an upgrade, repeat an interrupted write with the same orig
   server accepted a command.
 <!-- cli-boundary:end -->
 
-- This Skill runs one-shot CLI operations; for durable Work Item assignment workers use `specflow agent run` (see `agent-sessions` guide). Before working on a Work Item handed to you, read its Project's Agent guide (`specflow project agent-guide read`) and follow it within these rules.
+- This Skill runs one-shot CLI operations; for durable Work Item assignment workers use `specflow agent run` (see `agent-sessions` guide). Before working on a Work Item handed to you, read its Project's Agent guide (`specflow project agent-guide read`) and follow it within these rules. Open the comment that hands back your result with a one-line conclusion in the User's language (「找到根因：…」, 「修好了，Test 环境复测通过」, 「复现不了：…」): the inbox shows only that first sentence.
 - Discover Workspace and Project identities explicitly. Never infer a hidden current Project or
   derive a Project ID from a task number. Read current state first and use its opaque expected
   version for writes; keep one Idempotency-Key and input per logical write. After an uncertain result
@@ -137,8 +137,8 @@ Before working in an area, run `specflow guide <topic>` and follow its guidance;
 - `map-and-screens` covers the Product Map, screen placement, and local Screen and Task assets.
 - `workspace-admin` covers authentication (`auth whoami`), Workspace/Project administration, API Keys, Workspace read-only Tokens, public Task sharing, notifications, and integrations.
 - `search` covers global object search and Published Spec search.
-- `context-documents` covers the Context Index, AGENTS.md sync, Guardrails, drafts, review.
-- `boards` covers reading, picturing, drawing, and editing boards.
+- `context-documents` covers the Context Index, AGENTS.md sync, writing documents and Guardrails, drafts, review.
+- `boards` covers reading, picturing, drawing readable boards, and editing boards.
 - `agent-sessions` covers Agent event listening, live execution sessions, plans, steps, controls, your default Agent, and the Project Agent guide.
 - `versions` covers delivery Versions (版本), scope, progress, Seal, Baselines, and Spec Labels.
 - `requirements` covers a Requirement's 关联影响: the published Scenarios it adjusts (微调重测) or retests unchanged (原样重测), and confirming them into its Version.

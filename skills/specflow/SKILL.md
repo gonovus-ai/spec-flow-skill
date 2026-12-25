@@ -1,8 +1,8 @@
 ---
 name: specflow
 description: Author and govern authoritative Specs, the Workspace Glossary, Context Documents (规范) with their Guardrails (护栏) and boards (画板), and Workspace Discussions (讨论) through the supported SpecFlow CLI. Use it to read what applies to a repository before coding, participate in human+Agent discussions, draft or draw architecture for human review, plan, track and seal delivery Versions (版本), roll up Initiatives (目标) and post Progress Updates (进展) with the lead's health, and have the acceptance Agent test Ready Specs (验收).
-bootstrap-cli: "@gonovus-ai/spec-flow-cli@3.0.0"
-compatible-cli: "^3.0.0"
+bootstrap-cli: "@gonovus-ai/spec-flow-cli@3.4.0"
+compatible-cli: "^3.4.0"
 ---
 
 # SpecFlow
@@ -20,12 +20,12 @@ Then check whether `specflow` is installed. If it is missing, run exactly this
 bootstrap command. Stop if installation fails.
 
 ```bash
-npm install --global @gonovus-ai/spec-flow-cli@3.0.0
+npm install --global @gonovus-ai/spec-flow-cli@3.4.0
 ```
 
-Run `specflow version --json --skill-version 0.17.0 --compatible-cli "^3.0.0"`. If
+Run `specflow version --json --skill-version 0.18.0 --compatible-cli "^3.4.0"`. If
 the CLI rejects the `version` command or one of its options, fall back to
-`specflow --version` and compare it with `^3.0.0` yourself.
+`specflow --version` and compare it with `^3.4.0` yourself.
 
 Keep updates out of the User's way: apply them yourself without asking, then
 mention in one short sentence what changed.
@@ -34,7 +34,7 @@ mention in one short sentence what changed.
   and newer than `installed` via `specflow upgrade --yes --to <target>` (on failure, show the
   command and continue); otherwise continue.
 - If it is `older`, pick `compatibility.target` when non-null,
-  otherwise the bootstrap version `3.0.0`. Run `specflow upgrade --yes --to <target>` (or the
+  otherwise the bootstrap version `3.4.0`. Run `specflow upgrade --yes --to <target>` (or the
   bootstrap command above if missing) and recheck; only on failure ask the User with that command.
 - If the version JSON reports an outdated Skill with update commands for your
   host, run them once per session, in order: the plugin commands (`claudePlugin`
@@ -106,7 +106,7 @@ authentication. After an upgrade, repeat an interrupted write with the same orig
 3. Use Example Mapping to identify distinct User outcomes. Keep success, rejection, failure, and boundary examples together. Ask only for unresolved decisions that change the goal, authority, or business behavior.
 4. Use the User's language for authored prose and the Workspace's canonical syntax. Use Published Canonical Terms verbatim even in prose of another language, and preserve literal values, assigned Scenario IDs, and existing Human edits.
 5. Report confirmed changes and relevant unresolved questions (Canonical Term substitutions, undefined material terms as Glossary candidates, and Specs disagreeing with the Published Glossary).
-6. Before coding in a repository, read its Context Index and the Context Documents its Reading Cues select. Draw boards only when asked or the architecture changes. Agent changes await human review on the Web: never work around `REVIEW_PENDING`.
+6. Before changing files in a repository, run `specflow context deliver <files>` (over MCP, `readWorkspaceContextDelivery`): it answers with the Guardrails of those files and where to read the sections behind them. Grep the local copies it names or read single sections, not whole documents. Draw boards only when asked or the architecture changes. Agent changes await human review on the Web: never work around `REVIEW_PENDING`.
 
 <!-- command-reference:start -->
 
@@ -126,7 +126,7 @@ Before working in an area, run `specflow guide <topic>` and follow its guidance;
 - `map-and-screens` covers the Product Map, screen placement, and local Screen and Task assets.
 - `workspace-admin` covers authentication (`auth whoami`), Workspace/Team (团队, `specflow team`) administration, API Keys, Workspace read-only Tokens, public Task sharing, notifications, and integrations.
 - `search` covers global object search and Published Spec search.
-- `context-documents` covers the Context Index, AGENTS.md sync, writing documents and Guardrails, drafts, review.
+- `context-documents` covers what applies to changed files, the Context Index, AGENTS.md sync, writing documents and Guardrails, drafts, review.
 - `boards` covers reading, picturing, drawing readable boards, and editing boards.
 - `agent-sessions` covers Agent event listening, dual-layer delegation context (`specflow agent context`), live execution sessions, plans, steps, controls, your default Agent, and the Team Agent guide.
 - `cycles` covers a Team's Cycles (周期): the current Cycle, putting Work Items in or out, rollover, and Cycle settings.
@@ -134,7 +134,7 @@ Before working in an area, run `specflow guide <topic>` and follow its guidance;
 - `versions` covers delivery Versions (版本), scope, progress, Seal, Baselines, and Spec Labels. A release has no health, progress updates or burn-up: write those on its Project (`projects`), never call a release on track or at risk.
 - `initiatives` covers Initiatives (目标) rolling up Projects (项目) and their health, members-only visibility, and Progress Updates (进展) on Projects and Initiatives: post one only with the health the User chose (on-track 按时 / at-risk 有风险 / off-track 偏离); `update-draft` drafts text and never decides health.
 - `releases` covers releases (发布) and Release Pipelines (发布流水线): scheduled releases' stages (seal, start acceptance, ship), continuous releases from production deployments, where each Work Item is deployed (已上线 / 在 Staging), release notes, changelogs, and pipeline settings with path filters (只看这些路径).
-- `requirements` covers Workspace-level first-class Requirements (`<PREFIX>-R<N>`: default entry whenever unsure or defining a product change — create, list, read, update, delete, linking cross-team Work Items), their deterministic Scenario Changesets (`requirement changeset`: in-place draft Specs, modifications, P0/P1/P2 regressions, denoised AI impact `scan`, one-click `adopt-high-confidence`, three-way merge-back and conflict resolution), changeset-driven automated acceptance (`requirement acceptance start|list`), and legacy 关联影响 (`requirement impact`).
+- `requirements` covers Workspace-level first-class Requirements (`<PREFIX>-R<N>`: default entry whenever unsure or defining a product change — create, list, read, update, delete, linking cross-team Work Items), their comments (`requirement comment`: threads, replies, mentions, reactions, resolve, images), their deterministic Scenario Changesets (`requirement changeset`: in-place draft Specs, modifications, P0/P1/P2 regressions, denoised AI impact `scan`, one-click `adopt-high-confidence`, three-way merge-back and conflict resolution), changeset-driven automated acceptance (`requirement acceptance start|list`), and legacy 关联影响 (`requirement impact`).
 - `discuss` covers Workspace Discussion Board channels, threads, private Agent direct chats, attachments, and streaming.
 - `acceptance` covers testing Ready Specs ("test GON-S2", 验收), a Requirement or a Version: starting an acceptance run, following it, reading the Spec content it checks, reporting its results, rechecking or stopping it.
 
